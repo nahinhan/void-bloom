@@ -1,6 +1,6 @@
-// Void Bloom: the world. Owns the player, the swarm, the score, the combo,
-// the nova meter and the waves, and answers one question a frame: what
-// happened when everything moved.
+// Void Bloom: the world. It owns the player, the swarm, the score, the
+// combo, the nova meter and the waves, and answers one question each frame:
+// what happened when everything moved.
 import { CFG } from './config.js';
 import { makeBullet, makeEmber, makeEnemy, makeFloatText, makeOrb, makeParticle, makePlayer, mulberry32 } from './entities.js';
 
@@ -56,7 +56,7 @@ export class World {
       const count = n + Math.floor((this.wave - 1) / CFG.waves.length) * 2;
       for (let i = 0; i < count; i++) list.push(kind);
     }
-    // Shuffle the spawn order so waves never feel identical.
+    // Shuffle the spawn order so no two waves feel identical.
     for (let i = list.length - 1; i > 0; i--) {
       const j = Math.floor(this.rng() * (i + 1));
       [list[i], list[j]] = [list[j], list[i]];
@@ -160,7 +160,7 @@ export class World {
     p.angle = Math.atan2(input.mouse.y - p.y, input.mouse.x - p.x);
     if (p.invuln > 0) p.invuln -= dt;
 
-    // Firing: hold mouse or Space, toward the aim.
+    // Firing: hold the mouse or Space, toward the aim.
     p.fireCd -= dt;
     if ((input.mouse.down || input.down('Space')) && p.fireCd <= 0) {
       p.fireCd = CFG.fireInterval;
@@ -260,7 +260,6 @@ export class World {
   }
 
   updateBullets(dt) {
-    const p = this.player;
     for (const b of this.bullets) {
       b.x += b.vx * dt;
       b.y += b.vy * dt;
