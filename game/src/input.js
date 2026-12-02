@@ -1,11 +1,11 @@
-// Void Bloom: keyboard and mouse input. Keys are tracked by code so the game
-// never depends on layout; the mouse aim is kept in arena coordinates.
+// Void Bloom: keyboard and mouse input. Keys are tracked by code, never by
+// layout, and the mouse aim is kept in arena coordinates.
 export class Input {
   constructor(canvas) {
     this.keys = new Set();
-    this.mouse = { x: 0, y: 0, down: false };
     this.pressed = new Set();
     this.clicked = false;
+    this.mouse = { x: 0, y: 0, down: false };
     this.canvas = canvas;
     window.addEventListener('keydown', (e) => {
       if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
@@ -42,7 +42,7 @@ export class Input {
     return codes.some((c) => this.keys.has(c));
   }
 
-  // True once for the frame the key went down, then consumed.
+  // True once, on the frame the key went down, then consumed.
   hit(...codes) {
     for (const c of codes) {
       if (this.pressed.has(c)) {
@@ -53,8 +53,8 @@ export class Input {
     return false;
   }
 
-  // True once for the frame the primary button went down, then consumed.
-  // A quick click is never lost between frames.
+  // True once, on the frame the primary button went down, then consumed,
+  // so a quick click is never lost between frames.
   click() {
     if (this.clicked) {
       this.clicked = false;
