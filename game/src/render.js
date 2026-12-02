@@ -1,6 +1,6 @@
 // Void Bloom: everything the player sees. The HUD (score on top, lives in a
-// corner, wave number, nova meter) is drawn on the canvas so it is part of
-// every screenshot, exactly as the player sees it.
+// corner, wave number, nova meter) is drawn on the canvas, so it is part of
+// every screenshot exactly as the player sees it.
 import { CFG } from './config.js';
 
 export class Render {
@@ -171,7 +171,7 @@ export class Render {
     ctx.restore();
   }
 
-  drawEmbers(world, time = 0) {
+  drawEmbers(world) {
     const { ctx } = this;
     ctx.save();
     ctx.shadowColor = CFG.ember;
@@ -233,7 +233,7 @@ export class Render {
     const { ctx } = this;
     const { W } = CFG;
     ctx.textBaseline = 'alphabetic';
-    // Score, top centre, biggest text on the screen.
+    // Score, top centre, the biggest text on the screen.
     ctx.textAlign = 'center';
     ctx.font = 'bold 34px system-ui, sans-serif';
     ctx.fillStyle = CFG.text;
@@ -241,7 +241,7 @@ export class Render {
     ctx.shadowBlur = 10;
     ctx.fillText(String(world.score).padStart(6, '0'), W / 2, 44);
     ctx.shadowBlur = 0;
-    // Combo under the score when the chain is alive.
+    // Combo under the score while the chain is alive.
     if (world.combo > 1) {
       ctx.font = 'bold 16px system-ui, sans-serif';
       ctx.fillStyle = '#ffe66d';
@@ -309,9 +309,9 @@ export class Render {
 
   drawTitle(world) {
     const { ctx } = this;
-    const { W, H } = CFG;
+    const { W } = CFG;
     ctx.textAlign = 'center';
-    // Glow ring behind the title.
+    // A glow ring behind the title.
     ctx.save();
     ctx.strokeStyle = 'rgba(125, 249, 255, 0.35)';
     ctx.lineWidth = 2;
