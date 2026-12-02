@@ -1,5 +1,5 @@
-// Void Bloom: the things that move. Plain objects, no classes for the
-// swarm, so spawning a wave is cheap and the world stays easy to reset.
+// Void Bloom: the things that move. Plain objects for the swarm, so spawning
+// a wave is cheap and the world stays easy to reset.
 import { CFG } from './config.js';
 
 export function makePlayer() {
@@ -73,7 +73,7 @@ export function makeFloatText(x, y, text, color) {
   return { x, y, text, color, life: 0.9 };
 }
 
-// A deterministic RNG (mulberry32) for screenshot states and wave layouts.
+// A deterministic RNG (mulberry32) for screenshot scenes and wave layouts.
 export function mulberry32(seed) {
   let a = seed >>> 0;
   return function () {
