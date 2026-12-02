@@ -1,11 +1,11 @@
-// Void Bloom: tuning constants. One place for every number that shapes the
-// feel, so balance changes never touch the game logic.
+// Void Bloom: every tuning number in one place. Balance lives here, so the
+// game logic never has to change when a speed or a score does.
 export const CFG = {
-  // Arena (the canvas is scaled to fit the window, keeping this ratio).
+  // The arena the canvas is scaled to fit, keeping this aspect.
   W: 960,
   H: 600,
 
-  // Player ship.
+  // The player ship.
   playerRadius: 13,
   playerAccel: 2600,
   playerMaxSpeed: 340,
@@ -16,19 +16,19 @@ export const CFG = {
   bulletLife: 0.9,
   invulnTime: 2.0,
 
-  // Lives and waves.
+  // Lives, and the pause between waves.
   startLives: 3,
   waveBreak: 2.2,
 
-  // Combo: kills closer together than this keep the chain alive.
+  // Combo: kills closer together than this keep the chain going.
   comboWindow: 2.5,
   comboMax: 8,
 
-  // Nova blast: charged by embers, clears the arena.
+  // The nova blast, charged by embers.
   novaNeed: 100,
   novaRadius: 420,
 
-  // Enemy kinds: shape, speed, hp, radius, score, ember drops.
+  // Enemy kinds: sides, speed, hp, radius, score and ember drops.
   kinds: {
     shard: { sides: 3, speed: 62, hp: 1, radius: 15, score: 50, embers: 1, color: '#ff5d8f' },
     hex: { sides: 6, speed: 48, hp: 2, radius: 19, score: 100, embers: 2, color: '#ffb020' },
@@ -36,7 +36,7 @@ export const CFG = {
     spitter: { sides: 4, speed: 40, hp: 2, radius: 18, score: 150, embers: 3, color: '#3ae0c8' },
   },
 
-  // Wave table: which kinds appear, how many, and how fast they spawn.
+  // What each wave spawns. Later waves add 2 of each kind per cycle.
   waves: [
     { shard: 6 },
     { shard: 8, hex: 2 },
@@ -46,7 +46,7 @@ export const CFG = {
     { shard: 14, hex: 8, dart: 8, spitter: 4 },
   ],
 
-  // Colours.
+  // Palette.
   bg: '#070a18',
   grid: 'rgba(90, 120, 255, 0.07)',
   player: '#7df9ff',
