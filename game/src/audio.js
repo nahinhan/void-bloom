@@ -1,6 +1,6 @@
-// Void Bloom: retro sounds, synthesized with Web Audio, no files. The
-// context is created on the first user gesture (browsers block audio before
-// one), so calling any effect before that is a safe no-op.
+// Void Bloom: retro sounds, synthesized with Web Audio, no audio files.
+// The context is built on the first user gesture (browsers block sound
+// before one), so calling an effect earlier is a safe no-op.
 export class Sfx {
   constructor() {
     this.ctx = null;
